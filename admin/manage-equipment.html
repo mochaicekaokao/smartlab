@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - Manage Equipment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <span>Smart<span class="sidebar__brand-accent">Lab</span></span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="admindashboard.html" class="sidebar__link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+            <a href="manage-bookings.html" class="sidebar__link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Manage Bookings</span>
+            </a>
+            <a href="manage-equipment.html" class="sidebar__link sidebar__link--active">
+                <i class="fas fa-box-open"></i>
+                <span>Manage Equipment</span>
+            </a>
+            <a href="manage-users.html" class="sidebar__link">
+                <i class="fas fa-users-cog"></i>
+                <span>Manage Users</span>
+            </a>
+            <a href="calendar.html" class="sidebar__link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar View</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="dashboard-main">
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar__title">Manage Equipment</h1>
+            </div>
+            <div class="topbar__right">
+                <div class="topbar__search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search equipment..." id="searchInput">
+                </div>
+                <a href="../logout.html" class="topbar__logout">Logout</a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <div id="alertBox" style="display:none;" class="alert alert--success">
+                <i class="fas fa-circle-check"></i>
+                <span id="alertMsg"></span>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid stats-grid--4">
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Total Equipment</span>
+                        <span class="stat-card__value" id="statTotal">6</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Available</span>
+                        <span class="stat-card__value" id="statAvailable">4</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--green">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Booked</span>
+                        <span class="stat-card__value" id="statBooked">1</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--yellow">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Maintenance</span>
+                        <span class="stat-card__value" id="statMaintenance">1</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--purple">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Equipment Form -->
+            <div class="page-card" style="margin-bottom: 28px;">
+                <div class="page-card__header">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Add New Equipment</h3>
+                </div>
+                <div class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="equipment_name">Equipment Name <span class="required">*</span></label>
+                            <input type="text" id="equipment_name" placeholder="e.g. Canon EOS R5">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category <span class="required">*</span></label>
+                            <input type="text" id="category" placeholder="e.g. Camera, Audio, Studio">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="image">Image URL</label>
+                            <input type="text" id="image" placeholder="https://example.com/image.jpg">
+                        </div>
+                        <div class="form-group">
+                            <label for="addStatus">Status</label>
+                            <select id="addStatus">
+                                <option value="available">Available</option>
+                                <option value="booked">Booked</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="2" placeholder="Brief description of the equipment..."></textarea>
+                    </div>
+                    <button type="button" class="btn-submit" onclick="addEquipment()">
+                        <i class="fas fa-plus"></i> Add Equipment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Equipment Table -->
+            <h3 class="section-title">All Equipment</h3>
+            <div class="table-wrapper">
+                <table class="data-table" id="equipTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Equipment</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="equipTableBody">
+                        <tr id="erow-1">
+                            <td>1</td>
+                            <td>
+                                <div class="user-cell">
+                                    <img src="https://images.unsplash.com/photo-1617531653332-bd46c16f7d35?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                    <span>Canon EOS R5</span>
+                                </div>
+                            </td>
+                            <td><span class="category-badge category-badge--camera">Camera</span></td>
+                            <td class="desc-cell">Professional full-frame mirrorless camera with 45MP sensor.</td>
+                            <td>
+                                <select class="status-select status-select--available" onchange="updateEquipStatus(1,this)">
+                                    <option value="available" selected>Available</option>
+                                    <option value="booked">Booked</option>
+                                    <option value="maintenance">Maintenance</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete" onclick="deleteEquip(1)"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr id="erow-2">
+                            <td>2</td>
+                            <td>
+                                <div class="user-cell">
+                                    <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                    <span>Sony A7 III</span>
+                                </div>
+                            </td>
+                            <td><span class="category-badge category-badge--camera">Camera</span></td>
+                            <td class="desc-cell">Versatile mirrorless camera with excellent low-light performance.</td>
+                            <td>
+                                <select class="status-select status-select--booked" onchange="updateEquipStatus(2,this)">
+                                    <option value="available">Available</option>
+                                    <option value="booked" selected>Booked</option>
+                                    <option value="maintenance">Maintenance</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete" onclick="deleteEquip(2)"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr id="erow-3">
+                            <td>3</td>
+                            <td>
+                                <div class="user-cell">
+                                    <img src="https://images.unsplash.com/photo-1578996953841-b187dbe4bc8a?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                    <span>DJI Ronin-S</span>
+                                </div>
+                            </td>
+                            <td><span class="category-badge category-badge--gimbal">Gimbal</span></td>
+                            <td class="desc-cell">3-axis gimbal stabilizer for smooth cinematic footage.</td>
+                            <td>
+                                <select class="status-select status-select--available" onchange="updateEquipStatus(3,this)">
+                                    <option value="available" selected>Available</option>
+                                    <option value="booked">Booked</option>
+                                    <option value="maintenance">Maintenance</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete" onclick="deleteEquip(3)"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr id="erow-4">
+                            <td>4</td>
+                            <td>
+                                <div class="user-cell">
+                                    <img src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                    <span>Rode VideoMic Pro</span>
+                                </div>
+                            </td>
+                            <td><span class="category-badge category-badge--audio">Audio</span></td>
+                            <td class="desc-cell">Professional directional microphone for video production.</td>
+                            <td>
+                                <select class="status-select status-select--available" onchange="updateEquipStatus(4,this)">
+                                    <option value="available" selected>Available</option>
+                                    <option value="booked">Booked</option>
+                                    <option value="maintenance">Maintenance</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete" onclick="deleteEquip(4)"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr id="erow-5">
+                            <td>5</td>
+                            <td>
+                                <div class="user-cell">
+                                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                    <span>Godox SL-60W</span>
+                                </div>
+                            </td>
+                            <td><span class="category-badge category-badge--lighting">Lighting</span></td>
+                            <td class="desc-cell">LED continuous video light, 60W daylight balanced.</td>
+                            <td>
+                                <select class="status-select status-select--maintenance" onchange="updateEquipStatus(5,this)">
+                                    <option value="available">Available</option>
+                                    <option value="booked">Booked</option>
+                                    <option value="maintenance" selected>Maintenance</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete" onclick="deleteEquip(5)"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr id="erow-6">
+                            <td>6</td>
+                            <td>
+                                <div class="user-cell">
+                                    <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                    <span>Blackmagic Pocket 6K</span>
+                                </div>
+                            </td>
+                            <td><span class="category-badge category-badge--camera">Camera</span></td>
+                            <td class="desc-cell">Cinema-quality pocket camera with 6K resolution.</td>
+                            <td>
+                                <select class="status-select status-select--available" onchange="updateEquipStatus(6,this)">
+                                    <option value="available" selected>Available</option>
+                                    <option value="booked">Booked</option>
+                                    <option value="maintenance">Maintenance</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete" onclick="deleteEquip(6)"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script>
+        var nextId = 7;
+
+        function showAlert(msg) {
+            var box = document.getElementById('alertBox');
+            box.style.display = 'flex';
+            document.getElementById('alertMsg').textContent = msg;
+            setTimeout(function(){ box.style.display = 'none'; }, 3000);
+        }
+
+        function recalcStats() {
+            var rows = document.querySelectorAll('#equipTableBody tr');
+            var total = rows.length, avail = 0, booked = 0, maint = 0;
+            rows.forEach(function(row) {
+                var sel = row.querySelector('select');
+                if (sel) {
+                    if (sel.value === 'available') avail++;
+                    else if (sel.value === 'booked') booked++;
+                    else if (sel.value === 'maintenance') maint++;
+                }
+            });
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statAvailable').textContent = avail;
+            document.getElementById('statBooked').textContent = booked;
+            document.getElementById('statMaintenance').textContent = maint;
+        }
+
+        function updateEquipStatus(id, sel) {
+            var newStatus = sel.value;
+            sel.className = 'status-select status-select--' + newStatus;
+            recalcStats();
+            showAlert('Equipment status updated to ' + newStatus + '.');
+        }
+
+        function deleteEquip(id) {
+            if (!confirm('Are you sure you want to delete this equipment?')) return;
+            var row = document.getElementById('erow-' + id);
+            if (row) row.remove();
+            recalcStats();
+            showAlert('Equipment deleted successfully.');
+        }
+
+        function addEquipment() {
+            var name = document.getElementById('equipment_name').value.trim();
+            var cat = document.getElementById('category').value.trim();
+            if (!name || !cat) { alert('Equipment name and category are required.'); return; }
+            var img = document.getElementById('image').value.trim();
+            var status = document.getElementById('addStatus').value;
+            var desc = document.getElementById('description').value.trim();
+            var catLower = cat.toLowerCase();
+
+            var imgCell = img
+                ? '<img src="' + img + '" alt="" class="equipment-table-img">'
+                : '<div class="user-cell__avatar"><i class="fas fa-camera" style="font-size:0.7rem;"></i></div>';
+
+            var row = document.createElement('tr');
+            row.id = 'erow-' + nextId;
+            row.innerHTML =
+                '<td>' + nextId + '</td>' +
+                '<td><div class="user-cell">' + imgCell + '<span>' + name + '</span></div></td>' +
+                '<td><span class="category-badge category-badge--' + catLower + '">' + cat + '</span></td>' +
+                '<td class="desc-cell">' + (desc || '') + '</td>' +
+                '<td><select class="status-select status-select--' + status + '" onchange="updateEquipStatus(' + nextId + ',this)">' +
+                    '<option value="available"' + (status==='available'?' selected':'') + '>Available</option>' +
+                    '<option value="booked"' + (status==='booked'?' selected':'') + '>Booked</option>' +
+                    '<option value="maintenance"' + (status==='maintenance'?' selected':'') + '>Maintenance</option>' +
+                '</select></td>' +
+                '<td><button class="btn-action btn-action--reject" title="Delete" onclick="deleteEquip(' + nextId + ')"><i class="fas fa-trash"></i></button></td>';
+
+            document.getElementById('equipTableBody').appendChild(row);
+            nextId++;
+            recalcStats();
+            showAlert('Equipment "' + name + '" added successfully.');
+            document.getElementById('equipment_name').value = '';
+            document.getElementById('category').value = '';
+            document.getElementById('image').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('addStatus').value = 'available';
+        }
+    </script>
+</body>
+</html>

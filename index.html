@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - Smart Booking for Multimedia Equipment</title>
+
+    <!-- Google Fonts: Inter + Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="index.html" class="navbar__brand">Smart<span>Lab</span></a>
+
+        <button class="navbar__toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar__links">
+            <a href="index.html" class="navbar__link navbar__link--active">Home</a>
+            <a href="about.html" class="navbar__link">About</a>
+            <a href="login.html" class="navbar__login">Login</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero__container">
+            <div class="hero__content">
+                <h1 class="hero__title">Smart Booking for Multimedia Equipment</h1>
+                <p class="hero__subtitle">Reserve cameras, studios, and editing rooms easily with a centralized booking system.</p>
+                <a href="login.html" class="hero__cta">Start Booking</a>
+            </div>
+            <div class="hero__image">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80" alt="Professional Camera Equipment">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <section class="features" id="features">
+        <div class="features__grid">
+
+            <!-- Feature 1: Easy Booking -->
+            <div class="feature-card">
+                <div class="feature-card__header">
+                    <div class="feature-card__icon feature-card__icon--booking">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="feature-card__title">Easy Booking</h3>
+                </div>
+                <p class="feature-card__desc">Students can quickly reserve equipment with a simple and structured workflow.</p>
+            </div>
+
+            <!-- Feature 2: Real-time Availability -->
+            <div class="feature-card">
+                <div class="feature-card__header">
+                    <div class="feature-card__icon feature-card__icon--realtime">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+                    <h3 class="feature-card__title">Real-time Availability</h3>
+                </div>
+                <p class="feature-card__desc">Users can view available time slots instantly and avoid conflicts.</p>
+            </div>
+
+            <!-- Feature 3: Centralized System -->
+            <div class="feature-card">
+                <div class="feature-card__header">
+                    <div class="feature-card__icon feature-card__icon--centralized">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="feature-card__title">Centralized System</h3>
+                </div>
+                <p class="feature-card__desc">All bookings are managed in one platform for transparency.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p class="footer__text">&copy; 2026 SmartLab. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

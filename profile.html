@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - My Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <span>Smart<span class="sidebar__brand-accent">Lab</span></span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="dashboard.html" class="sidebar__link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+            <a href="browse-equipment.html" class="sidebar__link">
+                <i class="fas fa-microscope"></i>
+                <span>Browse Equipment</span>
+            </a>
+            <a href="make-booking.html" class="sidebar__link">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Make Booking</span>
+            </a>
+            <a href="my-bookings.html" class="sidebar__link">
+                <i class="fas fa-bookmark"></i>
+                <span>My Bookings</span>
+            </a>
+            <a href="profile.html" class="sidebar__link sidebar__link--active">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="dashboard-main">
+
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar__title">My Profile</h1>
+            </div>
+            <div class="topbar__right">
+                <a href="logout.html" class="topbar__logout">Logout</a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <div class="alert alert--error" id="profileError" style="display:none;">
+                <i class="fas fa-circle-exclamation"></i>
+                <span id="profileErrorMsg"></span>
+            </div>
+
+            <div class="alert alert--success" id="profileSuccess" style="display:none;">
+                <i class="fas fa-circle-check"></i>
+                <span id="profileSuccessMsg"></span>
+            </div>
+
+            <!-- Profile Header Card -->
+            <div class="profile-header">
+                <div class="profile-header__avatar">
+                    A
+                </div>
+                <div class="profile-header__info">
+                    <h2>Ahmad Danial</h2>
+                    <p><i class="fas fa-id-card"></i> Student ID: 123456</p>
+                    <p><i class="fas fa-envelope"></i> ahmad.danial@student.smartlab.com</p>
+                </div>
+                <div class="profile-header__stats">
+                    <div class="profile-stat">
+                        <span class="profile-stat__value">4</span>
+                        <span class="profile-stat__label">Bookings</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="profile-stat__value">Sep 2025</span>
+                        <span class="profile-stat__label">Joined</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Edit Profile -->
+                <div class="page-card">
+                    <div class="page-card__header">
+                        <i class="fas fa-user-edit"></i>
+                        <h3>Edit Profile</h3>
+                    </div>
+                    <form id="profileForm" onsubmit="handleProfileUpdate(event)">
+                        <div class="form-group">
+                            <label for="full_name">Full Name</label>
+                            <input type="text" id="full_name" name="full_name" value="Ahmad Danial" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="ahmad.danial@student.smartlab.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" value="123456" disabled>
+                        </div>
+                        <button type="submit" class="btn-submit">Save Changes</button>
+                    </form>
+                </div>
+
+                <!-- Change Password -->
+                <div class="page-card">
+                    <div class="page-card__header">
+                        <i class="fas fa-lock"></i>
+                        <h3>Change Password</h3>
+                    </div>
+                    <form id="passwordForm" onsubmit="handlePasswordChange(event)">
+                        <div class="form-group">
+                            <label for="current_password">Current Password</label>
+                            <input type="password" id="current_password" name="current_password" placeholder="Enter current password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new_password">New Password</label>
+                            <input type="password" id="new_password" name="new_password" placeholder="At least 6 characters" minlength="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm New Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter new password" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Change Password</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        function showMsg(type, text) {
+            var errorDiv = document.getElementById('profileError');
+            var successDiv = document.getElementById('profileSuccess');
+            document.getElementById('profileErrorMsg').textContent = '';
+            document.getElementById('profileSuccessMsg').textContent = '';
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            if (type === 'error') {
+                document.getElementById('profileErrorMsg').textContent = text;
+                errorDiv.style.display = 'flex';
+            } else {
+                document.getElementById('profileSuccessMsg').textContent = text;
+                successDiv.style.display = 'flex';
+            }
+        }
+        function handleProfileUpdate(e) {
+            e.preventDefault();
+            var full_name = document.getElementById('full_name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            if (!full_name || !email) {
+                showMsg('error', 'Name and email cannot be empty.');
+            } else {
+                showMsg('success', 'Profile updated successfully!');
+            }
+        }
+        function handlePasswordChange(e) {
+            e.preventDefault();
+            var current = document.getElementById('current_password').value;
+            var newPass = document.getElementById('new_password').value;
+            var confirm = document.getElementById('confirm_password').value;
+            if (!current || !newPass || !confirm) {
+                showMsg('error', 'Please fill in all password fields.');
+            } else if (newPass.length < 6) {
+                showMsg('error', 'New password must be at least 6 characters.');
+            } else if (newPass !== confirm) {
+                showMsg('error', 'New passwords do not match.');
+            } else if (current !== '123456') {
+                showMsg('error', 'Current password is incorrect.');
+            } else {
+                showMsg('success', 'Password changed successfully!');
+                document.getElementById('passwordForm').reset();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <span>Smart<span class="sidebar__brand-accent">Lab</span></span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="admindashboard.html" class="sidebar__link sidebar__link--active">
+                <i class="fas fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+            <a href="manage-bookings.html" class="sidebar__link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Manage Bookings</span>
+            </a>
+            <a href="manage-equipment.html" class="sidebar__link">
+                <i class="fas fa-box-open"></i>
+                <span>Manage Equipment</span>
+            </a>
+            <a href="manage-users.html" class="sidebar__link">
+                <i class="fas fa-users-cog"></i>
+                <span>Manage Users</span>
+            </a>
+            <a href="calendar.html" class="sidebar__link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar View</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="dashboard-main">
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar__title">Dashboard</h1>
+            </div>
+            <div class="topbar__right">
+                <div class="topbar__search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search..." id="searchInput">
+                </div>
+                <a href="../logout.html" class="topbar__logout">Logout</a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <div class="welcome-banner welcome-banner--admin">
+                <div>
+                    <h2>Welcome, Admin SmartLab!</h2>
+                    <p>Administrator Panel</p>
+                </div>
+            </div>
+
+            <div class="stats-grid stats-grid--4">
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Total Users</span>
+                        <span class="stat-card__value">5</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Students</span>
+                        <span class="stat-card__value">4</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--green">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Equipment</span>
+                        <span class="stat-card__value">6</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--purple">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Pending Bookings</span>
+                        <span class="stat-card__value">4</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--yellow">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-title">Registered Users</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Student ID</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Registered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">A</div>
+                                    <span>Admin SmartLab</span>
+                                </div>
+                            </td>
+                            <td></td>
+                            <td>admin@smartlab.com</td>
+                            <td><span class="role-badge role-badge--admin">Admin</span></td>
+                            <td>Aug 01, 2025</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">A</div>
+                                    <span>Ahmad Danial</span>
+                                </div>
+                            </td>
+                            <td>123456</td>
+                            <td>ahmad.danial@student.smartlab.com</td>
+                            <td><span class="role-badge role-badge--student">Student</span></td>
+                            <td>Sep 01, 2025</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">N</div>
+                                    <span>Nurul Aina Binti Hassan</span>
+                                </div>
+                            </td>
+                            <td>234567</td>
+                            <td>nurul.aina@student.smartlab.com</td>
+                            <td><span class="role-badge role-badge--student">Student</span></td>
+                            <td>Oct 15, 2025</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">M</div>
+                                    <span>Muhammad Hafiz</span>
+                                </div>
+                            </td>
+                            <td>345678</td>
+                            <td>hafiz.rahman@student.smartlab.com</td>
+                            <td><span class="role-badge role-badge--student">Student</span></td>
+                            <td>Nov 20, 2025</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">S</div>
+                                    <span>Siti Norbaya</span>
+                                </div>
+                            </td>
+                            <td>456789</td>
+                            <td>siti.norbaya@student.smartlab.com</td>
+                            <td><span class="role-badge role-badge--student">Student</span></td>
+                            <td>Jan 05, 2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

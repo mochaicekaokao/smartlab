@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - My Bookings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <span>Smart<span class="sidebar__brand-accent">Lab</span></span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="dashboard.html" class="sidebar__link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+            <a href="browse-equipment.html" class="sidebar__link">
+                <i class="fas fa-microscope"></i>
+                <span>Browse Equipment</span>
+            </a>
+            <a href="make-booking.html" class="sidebar__link">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Make Booking</span>
+            </a>
+            <a href="my-bookings.html" class="sidebar__link sidebar__link--active">
+                <i class="fas fa-bookmark"></i>
+                <span>My Bookings</span>
+            </a>
+            <a href="profile.html" class="sidebar__link">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="dashboard-main">
+
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar__title">My Bookings</h1>
+            </div>
+            <div class="topbar__right">
+                <div class="topbar__search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search bookings..." id="searchInput">
+                </div>
+                <a href="logout.html" class="topbar__logout">Logout</a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Mini Stats -->
+            <div class="stats-grid stats-grid--4">
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Total</span>
+                        <span class="stat-card__value">4</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Pending</span>
+                        <span class="stat-card__value">2</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--yellow">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Approved</span>
+                        <span class="stat-card__value">1</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--green">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Rejected</span>
+                        <span class="stat-card__value">1</span></span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--purple">
+                        <i class="fas fa-circle-xmark"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Table -->
+            <h3 class="section-title">Booking History</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Equipment</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Time Slot</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr>
+                                <td><strong>Canon EOS R5</strong></td>
+                                <td><span class="category-badge category-badge--camera">Camera</span></td>
+                                <td>Mar 05, 2026</td>
+                                <td>9:00 AM - 12:00 PM</td>
+                                <td><span class="status-badge status-badge--approved">Approved</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>DJI Ronin-S</strong></td>
+                                <td><span class="category-badge category-badge--gimbal">Gimbal</span></td>
+                                <td>Mar 12, 2026</td>
+                                <td>12:00 PM - 3:00 PM</td>
+                                <td><span class="status-badge status-badge--pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rode VideoMic Pro</strong></td>
+                                <td><span class="category-badge category-badge--audio">Audio</span></td>
+                                <td>Mar 18, 2026</td>
+                                <td>3:00 PM - 6:00 PM</td>
+                                <td><span class="status-badge status-badge--pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sony A7 III</strong></td>
+                                <td><span class="category-badge category-badge--camera">Camera</span></td>
+                                <td>Feb 20, 2026</td>
+                                <td>9:00 AM - 12:00 PM</td>
+                                <td><span class="status-badge status-badge--rejected">Rejected</span></td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

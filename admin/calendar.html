@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - Calendar View</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <span>Smart<span class="sidebar__brand-accent">Lab</span></span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="admindashboard.html" class="sidebar__link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+            <a href="manage-bookings.html" class="sidebar__link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Manage Bookings</span>
+            </a>
+            <a href="manage-equipment.html" class="sidebar__link">
+                <i class="fas fa-box-open"></i>
+                <span>Manage Equipment</span>
+            </a>
+            <a href="manage-users.html" class="sidebar__link">
+                <i class="fas fa-users-cog"></i>
+                <span>Manage Users</span>
+            </a>
+            <a href="calendar.html" class="sidebar__link sidebar__link--active">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar View</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="dashboard-main">
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar__title">Calendar View</h1>
+            </div>
+            <div class="topbar__right">
+                <a href="../logout.html" class="topbar__logout">Logout</a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Calendar Navigation - March 2026 (static) -->
+            <div class="calendar-header">
+                <span class="calendar-nav-btn" style="opacity:0.3;"><i class="fas fa-chevron-left"></i></span>
+                <h2 class="calendar-title">March 2026</h2>
+                <span class="calendar-nav-btn" style="opacity:0.3;"><i class="fas fa-chevron-right"></i></span>
+            </div>
+
+            <!-- Calendar Grid - March 2026 starts on Sunday -->
+            <div class="calendar-wrapper">
+                <div class="calendar-grid">
+                    <div class="calendar-day-header">Sun</div>
+                    <div class="calendar-day-header">Mon</div>
+                    <div class="calendar-day-header">Tue</div>
+                    <div class="calendar-day-header">Wed</div>
+                    <div class="calendar-day-header">Thu</div>
+                    <div class="calendar-day-header">Fri</div>
+                    <div class="calendar-day-header">Sat</div>
+
+                    <!-- No empty cells: March 1 = Sunday -->
+                    <div class="calendar-cell"><span class="calendar-cell__day">1</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">2</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">3</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">4</span></div>
+
+                    <!-- Mar 5: Canon EOS R5 booking -->
+                    <div class="calendar-cell calendar-cell--has-events">
+                        <span class="calendar-cell__day">5</span>
+                        <div class="calendar-cell__events">
+                            <div class="calendar-event" title="Canon EOS R5 - Ahmad Danial">
+                                <span class="calendar-event__time">9:00 AM - 12:00 PM</span>
+                                <span class="calendar-event__name">Canon EOS R5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calendar-cell"><span class="calendar-cell__day">6</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">7</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">8</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">9</span></div>
+
+                    <!-- Mar 10: Blackmagic Pocket 6K booking -->
+                    <div class="calendar-cell calendar-cell--has-events">
+                        <span class="calendar-cell__day">10</span>
+                        <div class="calendar-cell__events">
+                            <div class="calendar-event" title="Blackmagic Pocket 6K - Nurul Aina Binti Hassan">
+                                <span class="calendar-event__time">9:00 AM - 12:00 PM</span>
+                                <span class="calendar-event__name">Blackmagic Pocket 6K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mar 11: Today -->
+                    <div class="calendar-cell calendar-cell--today"><span class="calendar-cell__day">11</span></div>
+
+                    <div class="calendar-cell"><span class="calendar-cell__day">12</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">13</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">14</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">15</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">16</span></div>
+
+                    <!-- Mar 17: DJI Ronin-S booking -->
+                    <div class="calendar-cell calendar-cell--has-events">
+                        <span class="calendar-cell__day">17</span>
+                        <div class="calendar-cell__events">
+                            <div class="calendar-event" title="DJI Ronin-S - Muhammad Hafiz">
+                                <span class="calendar-event__time">12:00 PM - 3:00 PM</span>
+                                <span class="calendar-event__name">DJI Ronin-S</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calendar-cell"><span class="calendar-cell__day">18</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">19</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">20</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">21</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">22</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">23</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">24</span></div>
+
+                    <!-- Mar 25: Rode VideoMic Pro booking -->
+                    <div class="calendar-cell calendar-cell--has-events">
+                        <span class="calendar-cell__day">25</span>
+                        <div class="calendar-cell__events">
+                            <div class="calendar-event" title="Rode VideoMic Pro - Siti Norbaya">
+                                <span class="calendar-event__time">3:00 PM - 6:00 PM</span>
+                                <span class="calendar-event__name">Rode VideoMic Pro</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calendar-cell"><span class="calendar-cell__day">26</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">27</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">28</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">29</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">30</span></div>
+                    <div class="calendar-cell"><span class="calendar-cell__day">31</span></div>
+                </div>
+            </div>
+
+            <!-- Upcoming Approved Bookings -->
+            <h3 class="section-title" style="margin-top: 32px;">Upcoming Approved Bookings</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Equipment</th>
+                            <th>Student</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mar 17, 2026</td>
+                            <td>12:00 PM - 3:00 PM</td>
+                            <td><strong>DJI Ronin-S</strong></td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">M</div>
+                                    <span>Muhammad Hafiz</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Mar 25, 2026</td>
+                            <td>3:00 PM - 6:00 PM</td>
+                            <td><strong>Rode VideoMic Pro</strong></td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">S</div>
+                                    <span>Siti Norbaya</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

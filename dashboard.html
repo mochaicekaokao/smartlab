@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <span>Smart<span class="sidebar__brand-accent">Lab</span></span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="dashboard.html" class="sidebar__link sidebar__link--active">
+                <i class="fas fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+            <a href="browse-equipment.html" class="sidebar__link">
+                <i class="fas fa-microscope"></i>
+                <span>Browse Equipment</span>
+            </a>
+            <a href="make-booking.html" class="sidebar__link">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Make Booking</span>
+            </a>
+            <a href="my-bookings.html" class="sidebar__link">
+                <i class="fas fa-bookmark"></i>
+                <span>My Bookings</span>
+            </a>
+            <a href="profile.html" class="sidebar__link">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="dashboard-main">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar__title">Dashboard</h1>
+            </div>
+            <div class="topbar__right">
+                <div class="topbar__search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search..." id="searchInput">
+                </div>
+                <a href="logout.html" class="topbar__logout">Logout</a>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+
+            <!-- Welcome -->
+            <div class="welcome-banner">
+                <div>
+                    <h2>Welcome back, Ahmad Danial!</h2>
+                    <p>Student ID: 123456</p>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Total Bookings</span>
+                        <span class="stat-card__value">4</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Pending Approvals</span>
+                        <span class="stat-card__value">2</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--yellow">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Available Equipment</span>
+                        <span class="stat-card__value">4</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--green">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Booked</span>
+                        <span class="stat-card__value">1</span></span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--purple">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Equipment Cards -->
+            <h3 class="section-title">Available Equipment</h3>
+            <div class="equipment-grid">
+                <div class="equipment-card">
+                    <div class="equipment-card__img">
+                        <img src="https://images.unsplash.com/photo-1648781329670-5f00c1b37404?q=80&w=1170&auto=format&fit=crop" alt="Canon EOS R5">
+                    </div>
+                    <div class="equipment-card__body">
+                        <h4 class="equipment-card__name">Canon EOS R5</h4>
+                        <p class="equipment-card__desc">Professional full-frame mirrorless camera with 45MP sensor.</p>
+                        <span class="equipment-card__status equipment-card__status--available">Available</span>
+                    </div>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-card__img">
+                        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80&auto=format&fit=crop" alt="Sony A7 III">
+                    </div>
+                    <div class="equipment-card__body">
+                        <h4 class="equipment-card__name">Sony A7 III</h4>
+                        <p class="equipment-card__desc">Versatile mirrorless camera with excellent low-light performance.</p>
+                        <span class="equipment-card__booked-indicator"><i class="fas fa-circle"></i> Booked</span>
+                        <span class="equipment-card__status equipment-card__status--booked">Booked</span>
+                    </div>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-card__img">
+                        <img src="https://images.unsplash.com/photo-1578996953841-b187dbe4bc8a?w=400&q=80&auto=format&fit=crop" alt="DJI Ronin-S">
+                    </div>
+                    <div class="equipment-card__body">
+                        <h4 class="equipment-card__name">DJI Ronin-S</h4>
+                        <p class="equipment-card__desc">3-axis gimbal stabilizer for smooth cinematic footage.</p>
+                        <span class="equipment-card__status equipment-card__status--available">Available</span>
+                    </div>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-card__img">
+                        <img src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?w=400&q=80&auto=format&fit=crop" alt="Rode VideoMic Pro">
+                    </div>
+                    <div class="equipment-card__body">
+                        <h4 class="equipment-card__name">Rode VideoMic Pro</h4>
+                        <p class="equipment-card__desc">Professional directional microphone for video production.</p>
+                        <span class="equipment-card__status equipment-card__status--available">Available</span>
+                    </div>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-card__img">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80&auto=format&fit=crop" alt="Godox SL-60W">
+                    </div>
+                    <div class="equipment-card__body">
+                        <h4 class="equipment-card__name">Godox SL-60W</h4>
+                        <p class="equipment-card__desc">LED continuous video light, 60W daylight balanced.</p>
+                        <span class="equipment-card__status equipment-card__status--maintenance">Maintenance</span>
+                    </div>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-card__img">
+                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=80&auto=format&fit=crop" alt="Blackmagic Pocket 6K">
+                    </div>
+                    <div class="equipment-card__body">
+                        <h4 class="equipment-card__name">Blackmagic Pocket 6K</h4>
+                        <p class="equipment-card__desc">Cinema-quality pocket camera with 6K resolution.</p>
+                        <span class="equipment-card__status equipment-card__status--available">Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment Table -->
+            <h3 class="section-title">Available Equipment</h3>
+            <div class="table-wrapper">
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Equipment Name</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <img src="https://images.unsplash.com/photo-1648781329670-5f00c1b37404?q=80&w=1170&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                        <span>Canon EOS R5</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge category-badge--camera">Camera</span></td>
+                                <td class="desc-cell">Professional full-frame mirrorless camera with 45MP sensor.</td>
+                                <td><span class="equipment-card__status equipment-card__status--available">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                        <span>Sony A7 III</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge category-badge--camera">Camera</span></td>
+                                <td class="desc-cell">Versatile mirrorless camera with excellent low-light performance.</td>
+                                <td><span class="equipment-card__status equipment-card__status--booked">Booked</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <img src="https://images.unsplash.com/photo-1578996953841-b187dbe4bc8a?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                        <span>DJI Ronin-S</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge category-badge--gimbal">Gimbal</span></td>
+                                <td class="desc-cell">3-axis gimbal stabilizer for smooth cinematic footage.</td>
+                                <td><span class="equipment-card__status equipment-card__status--available">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <img src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                        <span>Rode VideoMic Pro</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge category-badge--audio">Audio</span></td>
+                                <td class="desc-cell">Professional directional microphone for video production.</td>
+                                <td><span class="equipment-card__status equipment-card__status--available">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                        <span>Godox SL-60W</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge category-badge--lighting">Lighting</span></td>
+                                <td class="desc-cell">LED continuous video light, 60W daylight balanced.</td>
+                                <td><span class="equipment-card__status equipment-card__status--maintenance">Maintenance</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=80&auto=format&fit=crop" alt="" class="equipment-table-img">
+                                        <span>Blackmagic Pocket 6K</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge category-badge--camera">Camera</span></td>
+                                <td class="desc-cell">Cinema-quality pocket camera with 6K resolution.</td>
+                                <td><span class="equipment-card__status equipment-card__status--available">Available</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+ 

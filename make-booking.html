@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - Make Booking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <span>Smart<span class="sidebar__brand-accent">Lab</span></span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="dashboard.html" class="sidebar__link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+            <a href="browse-equipment.html" class="sidebar__link">
+                <i class="fas fa-microscope"></i>
+                <span>Browse Equipment</span>
+            </a>
+            <a href="make-booking.html" class="sidebar__link sidebar__link--active">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Make Booking</span>
+            </a>
+            <a href="my-bookings.html" class="sidebar__link">
+                <i class="fas fa-bookmark"></i>
+                <span>My Bookings</span>
+            </a>
+            <a href="profile.html" class="sidebar__link">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="dashboard-main">
+
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar__title">Make Booking</h1>
+            </div>
+            <div class="topbar__right">
+                <a href="logout.html" class="topbar__logout">Logout</a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- ===== EQUIPMENT SELECTOR ===== -->
+            <div id="equipmentSelector">
+                <div class="page-card">
+                    <div class="page-card__header">
+                        <i class="fas fa-microscope"></i>
+                        <h3>Select Equipment to Book</h3>
+                    </div>
+                    <div class="equipment-select-grid">
+
+                        <a class="equipment-select-card" onclick="showBookingForm('Canon EOS R5', 'Camera')" style="cursor:pointer;">
+                            <i class="fas fa-camera"></i>
+                            <span class="equipment-select-card__name">Canon EOS R5</span>
+                            <span class="equipment-select-card__cat">Camera</span>
+                        </a>
+
+                        <a class="equipment-select-card" onclick="showBookingForm('DJI Ronin-S', 'Gimbal')" style="cursor:pointer;">
+                            <i class="fas fa-video"></i>
+                            <span class="equipment-select-card__name">DJI Ronin-S</span>
+                            <span class="equipment-select-card__cat">Gimbal</span>
+                        </a>
+
+                        <a class="equipment-select-card" onclick="showBookingForm('Rode VideoMic Pro', 'Audio')" style="cursor:pointer;">
+                            <i class="fas fa-microphone"></i>
+                            <span class="equipment-select-card__name">Rode VideoMic Pro</span>
+                            <span class="equipment-select-card__cat">Audio</span>
+                        </a>
+
+                        <a class="equipment-select-card" onclick="showBookingForm('Blackmagic Pocket 6K', 'Camera')" style="cursor:pointer;">
+                            <i class="fas fa-film"></i>
+                            <span class="equipment-select-card__name">Blackmagic Pocket 6K</span>
+                            <span class="equipment-select-card__cat">Camera</span>
+                        </a>
+
+                        <a class="equipment-select-card" onclick="showBookingForm('Nikon Z6 II', 'Camera')" style="cursor:pointer;">
+                            <i class="fas fa-camera-retro"></i>
+                            <span class="equipment-select-card__name">Nikon Z6 II</span>
+                            <span class="equipment-select-card__cat">Camera</span>
+                        </a>
+
+                        <a class="equipment-select-card" onclick="showBookingForm('Zhiyun Crane 3S', 'Gimbal')" style="cursor:pointer;">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <span class="equipment-select-card__name">Zhiyun Crane 3S</span>
+                            <span class="equipment-select-card__cat">Gimbal</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BOOKING FORM (hidden by default) ===== -->
+            <div id="bookingForm" style="display:none;">
+
+                <!-- Booking Header -->
+                <div class="booking-header">
+                    <h2 class="booking-header__title" id="bookingTitle">Equipment Booking</h2>
+                    <a class="booking-header__change" onclick="showEquipmentSelector()" style="cursor:pointer;">
+                        <i class="fas fa-exchange-alt"></i> Change Equipment
+                    </a>
+                </div>
+
+                <div class="booking-layout">
+
+                    <!-- LEFT: Calendar + Time Slots -->
+                    <div class="booking-left">
+                        <div class="booking-card">
+                            <h3 class="booking-card__title">Select Date</h3>
+
+                            <!-- Mini Calendar  March 2026 -->
+                            <div class="mini-calendar">
+                                <div class="mini-calendar__nav">
+                                    <span class="mini-calendar__arrow" style="opacity:0.3;"><i class="fas fa-chevron-left"></i></span>
+                                    <span class="mini-calendar__month">March 2026</span>
+                                    <span class="mini-calendar__arrow" style="opacity:0.3;"><i class="fas fa-chevron-right"></i></span>
+                                </div>
+
+                                <div class="mini-calendar__grid">
+                                    <div class="mini-calendar__day-header">Sun</div>
+                                    <div class="mini-calendar__day-header">Mon</div>
+                                    <div class="mini-calendar__day-header">Tue</div>
+                                    <div class="mini-calendar__day-header">Wed</div>
+                                    <div class="mini-calendar__day-header">Thu</div>
+                                    <div class="mini-calendar__day-header">Fri</div>
+                                    <div class="mini-calendar__day-header">Sat</div>
+
+                                    <!-- Past days (1-10) -->
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">1</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">2</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">3</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">4</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">5</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">6</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">7</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">8</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">9</div>
+                                    <div class="mini-calendar__cell mini-calendar__cell--disabled">10</div>
+
+                                    <!-- Today (11) -->
+                                    <div class="mini-calendar__cell mini-calendar__cell--today"
+                                         data-date="2026-03-11" onclick="selectDate(this)">11</div>
+
+                                    <!-- Future days (12-31) -->
+                                    <div class="mini-calendar__cell" data-date="2026-03-12" onclick="selectDate(this)">12</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-13" onclick="selectDate(this)">13</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-14" onclick="selectDate(this)">14</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-15" onclick="selectDate(this)">15</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-16" onclick="selectDate(this)">16</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-17" onclick="selectDate(this)">17</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-18" onclick="selectDate(this)">18</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-19" onclick="selectDate(this)">19</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-20" onclick="selectDate(this)">20</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-21" onclick="selectDate(this)">21</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-22" onclick="selectDate(this)">22</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-23" onclick="selectDate(this)">23</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-24" onclick="selectDate(this)">24</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-25" onclick="selectDate(this)">25</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-26" onclick="selectDate(this)">26</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-27" onclick="selectDate(this)">27</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-28" onclick="selectDate(this)">28</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-29" onclick="selectDate(this)">29</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-30" onclick="selectDate(this)">30</div>
+                                    <div class="mini-calendar__cell" data-date="2026-03-31" onclick="selectDate(this)">31</div>
+                                </div>
+                            </div>
+
+                            <!-- Time Slots -->
+                            <h4 class="booking-card__subtitle">Select Time Slot</h4>
+                            <div class="time-slots" id="timeSlots">
+                                <button type="button" class="time-slot-btn" data-slot="8:00 AM - 10:00 AM" onclick="selectSlot(this)">
+                                    <span class="time-slot-btn__dot"></span>
+                                    8:00 AM - 10:00 AM
+                                </button>
+                                <button type="button" class="time-slot-btn" data-slot="10:00 AM - 12:00 PM" onclick="selectSlot(this)">
+                                    <span class="time-slot-btn__dot"></span>
+                                    10:00 AM - 12:00 PM
+                                </button>
+                                <button type="button" class="time-slot-btn" data-slot="1:00 PM - 3:00 PM" onclick="selectSlot(this)">
+                                    <span class="time-slot-btn__dot"></span>
+                                    1:00 PM - 3:00 PM
+                                </button>
+                                <button type="button" class="time-slot-btn" data-slot="3:00 PM - 5:00 PM" onclick="selectSlot(this)">
+                                    <span class="time-slot-btn__dot"></span>
+                                    3:00 PM - 5:00 PM
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Booking Summary -->
+                    <div class="booking-right">
+                        <div class="booking-card">
+                            <h3 class="booking-card__title">Booking Summary</h3>
+
+                            <div class="summary-row">
+                                <span class="summary-row__label">Equipment:</span>
+                                <span class="summary-row__value" id="summaryEquipment"></span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-row__label">Date:</span>
+                                <span class="summary-row__value" id="summaryDate"> Select a date </span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-row__label">Time:</span>
+                                <span class="summary-row__value" id="summaryTime"> Select a time slot </span>
+                            </div>
+
+                            <button type="button" class="btn-confirm" id="confirmBtn" disabled onclick="confirmBooking()">
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Booking Confirmed Message (hidden by default) -->
+            <div id="bookingSuccess" style="display:none;">
+                <div class="alert alert--success">
+                    <i class="fas fa-circle-check"></i>
+                    <span id="successMessage">Your booking has been confirmed!</span>
+                </div>
+                <div style="margin-top:1.5rem;">
+                    <a href="my-bookings.html" class="btn-confirm" style="display:inline-block;text-decoration:none;text-align:center;">View My Bookings</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        var selectedDate = '';
+        var selectedSlot = '';
+        var selectedEquipment = '';
+
+        function showBookingForm(equipmentName, category) {
+            selectedEquipment = equipmentName;
+            document.getElementById('bookingTitle').textContent = equipmentName + ' Booking';
+            document.getElementById('summaryEquipment').textContent = equipmentName;
+            document.getElementById('equipmentSelector').style.display = 'none';
+            document.getElementById('bookingForm').style.display = 'block';
+            selectedDate = '';
+            selectedSlot = '';
+            document.getElementById('summaryDate').textContent = ' Select a date ';
+            document.getElementById('summaryTime').textContent = ' Select a time slot ';
+            document.querySelectorAll('.mini-calendar__cell--selected').forEach(function(c) {
+                c.classList.remove('mini-calendar__cell--selected');
+            });
+            document.querySelectorAll('.time-slot-btn--selected').forEach(function(b) {
+                b.classList.remove('time-slot-btn--selected');
+            });
+            updateConfirmBtn();
+        }
+
+        function showEquipmentSelector() {
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('equipmentSelector').style.display = 'block';
+        }
+
+        function selectDate(el) {
+            if (el.classList.contains('mini-calendar__cell--disabled')) return;
+            document.querySelectorAll('.mini-calendar__cell--selected').forEach(function(c) {
+                c.classList.remove('mini-calendar__cell--selected');
+            });
+            el.classList.add('mini-calendar__cell--selected');
+            selectedDate = el.getAttribute('data-date');
+            var parts = selectedDate.split('-');
+            var dateObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            var options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('summaryDate').textContent = dateObj.toLocaleDateString('en-GB', options);
+            selectedSlot = '';
+            document.getElementById('summaryTime').textContent = ' Select a time slot ';
+            document.querySelectorAll('.time-slot-btn--selected').forEach(function(b) {
+                b.classList.remove('time-slot-btn--selected');
+            });
+            updateConfirmBtn();
+        }
+
+        function selectSlot(el) {
+            if (el.disabled) return;
+            if (!selectedDate) {
+                alert('Please select a date first.');
+                return;
+            }
+            document.querySelectorAll('.time-slot-btn--selected').forEach(function(b) {
+                b.classList.remove('time-slot-btn--selected');
+            });
+            el.classList.add('time-slot-btn--selected');
+            selectedSlot = el.getAttribute('data-slot');
+            document.getElementById('summaryTime').textContent = selectedSlot;
+            updateConfirmBtn();
+        }
+
+        function updateConfirmBtn() {
+            document.getElementById('confirmBtn').disabled = !(selectedDate && selectedSlot);
+        }
+
+        function confirmBooking() {
+            if (!selectedDate || !selectedSlot) return;
+            var parts = selectedDate.split('-');
+            var dateObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            var options = { day: 'numeric', month: 'long', year: 'numeric' };
+            var formattedDate = dateObj.toLocaleDateString('en-GB', options);
+            document.getElementById('successMessage').textContent =
+                'Your booking for ' + selectedEquipment + ' on ' + formattedDate + ' (' + selectedSlot + ') has been confirmed!';
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('bookingSuccess').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

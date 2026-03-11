@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLab - Manage Users</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <span>Smart<span class="sidebar__brand-accent">Lab</span></span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="admindashboard.html" class="sidebar__link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+            <a href="manage-bookings.html" class="sidebar__link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Manage Bookings</span>
+            </a>
+            <a href="manage-equipment.html" class="sidebar__link">
+                <i class="fas fa-box-open"></i>
+                <span>Manage Equipment</span>
+            </a>
+            <a href="manage-users.html" class="sidebar__link sidebar__link--active">
+                <i class="fas fa-users-cog"></i>
+                <span>Manage Users</span>
+            </a>
+            <a href="calendar.html" class="sidebar__link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar View</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="dashboard-main">
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="topbar__title">Manage Users</h1>
+            </div>
+            <div class="topbar__right">
+                <div class="topbar__search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search users..." id="searchInput">
+                </div>
+                <a href="../logout.html" class="topbar__logout">Logout</a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <div id="alertBox" style="display:none;" class="alert alert--success">
+                <i class="fas fa-circle-check"></i>
+                <span id="alertMsg"></span>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid stats-grid--3">
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Total Users</span>
+                        <span class="stat-card__value" id="statTotal">5</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Students</span>
+                        <span class="stat-card__value" id="statStudents">4</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--green">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__info">
+                        <span class="stat-card__label">Admins</span>
+                        <span class="stat-card__value" id="statAdmins">1</span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--purple">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-title">All Users</h3>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Student ID</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Registered</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Admin row (protected  no actions) -->
+                        <tr id="urow-2">
+                            <td>2</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">A</div>
+                                    <span>Admin SmartLab</span>
+                                </div>
+                            </td>
+                            <td></td>
+                            <td>admin@smartlab.com</td>
+                            <td><span class="role-badge role-badge--admin">Admin (You)</span></td>
+                            <td>Aug 01, 2025</td>
+                            <td><span style="color:var(--dark-gray);font-size:0.8rem;"></span></td>
+                        </tr>
+                        <!-- Student rows -->
+                        <tr id="urow-1">
+                            <td>1</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">A</div>
+                                    <span>Ahmad Danial</span>
+                                </div>
+                            </td>
+                            <td>123456</td>
+                            <td>ahmad.danial@student.smartlab.com</td>
+                            <td>
+                                <select class="role-select role-select--student" id="role-1" onchange="changeRole(1,this)">
+                                    <option value="student" selected>Student</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </td>
+                            <td>Sep 01, 2025</td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete User" onclick="deleteUser(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr id="urow-3">
+                            <td>3</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">N</div>
+                                    <span>Nurul Aina Binti Hassan</span>
+                                </div>
+                            </td>
+                            <td>234567</td>
+                            <td>nurul.aina@student.smartlab.com</td>
+                            <td>
+                                <select class="role-select role-select--student" id="role-3" onchange="changeRole(3,this)">
+                                    <option value="student" selected>Student</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </td>
+                            <td>Oct 15, 2025</td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete User" onclick="deleteUser(3)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr id="urow-4">
+                            <td>4</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">M</div>
+                                    <span>Muhammad Hafiz</span>
+                                </div>
+                            </td>
+                            <td>345678</td>
+                            <td>hafiz.rahman@student.smartlab.com</td>
+                            <td>
+                                <select class="role-select role-select--student" id="role-4" onchange="changeRole(4,this)">
+                                    <option value="student" selected>Student</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </td>
+                            <td>Nov 20, 2025</td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete User" onclick="deleteUser(4)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr id="urow-5">
+                            <td>5</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-cell__avatar">S</div>
+                                    <span>Siti Norbaya</span>
+                                </div>
+                            </td>
+                            <td>456789</td>
+                            <td>siti.norbaya@student.smartlab.com</td>
+                            <td>
+                                <select class="role-select role-select--student" id="role-5" onchange="changeRole(5,this)">
+                                    <option value="student" selected>Student</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </td>
+                            <td>Jan 05, 2026</td>
+                            <td>
+                                <button class="btn-action btn-action--reject" title="Delete User" onclick="deleteUser(5)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script>
+        function showAlert(msg) {
+            var box = document.getElementById('alertBox');
+            box.style.display = 'flex';
+            document.getElementById('alertMsg').textContent = msg;
+            setTimeout(function(){ box.style.display = 'none'; }, 3000);
+        }
+
+        function recalcStats() {
+            var rows = document.querySelectorAll('#usersTableBody tr');
+            var total = rows.length, students = 0, admins = 0;
+            rows.forEach(function(row) {
+                var sel = row.querySelector('select.role-select');
+                if (sel) {
+                    if (sel.value === 'student') students++;
+                    else if (sel.value === 'admin') admins++;
+                } else {
+                    // Protected admin row has a badge, not a select
+                    admins++;
+                }
+            });
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statStudents').textContent = students;
+            document.getElementById('statAdmins').textContent = admins;
+        }
+
+        function changeRole(id, sel) {
+            var newRole = sel.value;
+            sel.className = 'role-select role-select--' + newRole;
+            recalcStats();
+            showAlert('User role updated to ' + newRole.charAt(0).toUpperCase() + newRole.slice(1) + '.');
+        }
+
+        function deleteUser(id) {
+            if (!confirm('Are you sure you want to delete this user?')) return;
+            var row = document.getElementById('urow-' + id);
+            if (row) row.remove();
+            recalcStats();
+            showAlert('User deleted successfully.');
+        }
+    </script>
+</body>
+</html>
